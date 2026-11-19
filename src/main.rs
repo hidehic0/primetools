@@ -1,5 +1,8 @@
 use clap::{Parser, Subcommand};
 
+mod cmd;
+mod internal;
+
 #[derive(Debug, Parser)]
 #[command(name = "primetools", version)]
 struct Cli {
@@ -8,10 +11,15 @@ struct Cli {
 }
 
 #[derive(Debug, Subcommand)]
-enum Command {}
+enum Command {
+    /// Count the prime numbers less than or equal to N.
+    Count(cmd::count::Count),
+}
 
 fn main() {
     let cli = Cli::parse();
 
-    match cli.command {}
+    match cli.command {
+        Command::Count(command) => command.run(),
+    }
 }
