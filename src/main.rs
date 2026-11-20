@@ -12,6 +12,8 @@ struct Cli {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Generate shell completions.
+    Completion(cmd::completion::Completion),
     /// Count the prime numbers less than or equal to N.
     Count(cmd::count::Count),
     /// List the prime numbers less than or equal to N.
@@ -25,6 +27,7 @@ fn main() {
     let cli = Cli::parse();
 
     match cli.command {
+        Command::Completion(command) => command.run(),
         Command::Count(command) => command.run(),
         Command::List(command) => command.run(),
         Command::OmegaMax(command) => command.run(),
