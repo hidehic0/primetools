@@ -16,6 +16,9 @@ enum Command {
     Count(cmd::count::Count),
     /// List the prime numbers less than or equal to N.
     List(cmd::list::List),
+    /// Find the maximum number of prime factors among integers less than or equal to N.
+    #[command(name = "omega-max")]
+    OmegaMax(cmd::omega_max::OmegaMax),
 }
 
 fn main() {
@@ -24,5 +27,6 @@ fn main() {
     match cli.command {
         Command::Count(command) => command.run(),
         Command::List(command) => command.run(),
+        Command::OmegaMax(command) => command.run(),
     }
 }
