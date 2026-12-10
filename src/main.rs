@@ -18,6 +18,9 @@ enum Command {
     Count(cmd::count::Count),
     /// List the prime numbers less than or equal to N.
     List(cmd::list::List),
+    /// Test whether N is prime.
+    #[command(name = "isprime")]
+    IsPrime(cmd::is_prime::IsPrime),
     /// Find the maximum number of prime factors among integers less than or equal to N.
     #[command(name = "prime-factor-count-max")]
     PrimeFactorCountMax(cmd::prime_factor_count_max::PrimeFactorCountMax),
@@ -30,6 +33,7 @@ fn main() {
         Command::Completion(command) => command.run(),
         Command::Count(command) => command.run(),
         Command::List(command) => command.run(),
+        Command::IsPrime(command) => command.run(),
         Command::PrimeFactorCountMax(command) => command.run(),
     }
 }
