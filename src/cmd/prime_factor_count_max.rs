@@ -22,12 +22,12 @@ fn prime_factor_count_max(n: u64) -> u32 {
 }
 
 #[derive(Debug, Args)]
-pub struct OmegaMax {
+pub struct PrimeFactorCountMax {
     /// Upper limit for counting prime factors.
     n: u64,
 }
 
-impl OmegaMax {
+impl PrimeFactorCountMax {
     pub fn run(self) {
         println!("{}", prime_factor_count_max(self.n));
     }
